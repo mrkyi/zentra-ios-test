@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zentra VPN</title>
+<style>
+body {margin:0; background:#101918}
+#zentra-preview.phone-wrapper {padding:0; min-height:100vh; min-height:100dvh}
+#zentra-preview.phone-wrapper .phone {display:flex; flex-direction:column; box-sizing:border-box; max-width:none; min-height:100vh; min-height:100dvh; border:0; border-radius:0}
+#zentra-preview.phone-wrapper main {flex:1}
+</style>
+</head>
+<body>
+<style>
+#zentra-preview {padding:16px 4px; font-family:system-ui,sans-serif}
+#zentra-preview .phone {color-scheme:dark; color:#f3f7f6; background:#101918; max-width:355px; margin:auto; border:1px solid #324742; border-radius:27px; overflow:hidden; --mint:#9df3c9}
+#zentra-preview header {padding:18px 20px; font-size:18px; font-weight:700; border-bottom:1px solid #263832}
+#zentra-preview main {padding:20px; min-height:288px}
+#zentra-preview h3 {margin:0 0 12px; font-size:22px}
+#zentra-preview p {margin:0 0 12px; color:#b4c9c1; font-size:14px}
+#zentra-preview button {font:inherit; color:inherit; cursor:pointer; min-height:44px; border:0}
+#zentra-preview .home {text-align:center}
+#zentra-preview .power {display:grid; place-items:center; width:82px; height:82px; margin:10px auto 14px; border-radius:50%; color:#142d24; background:var(--mint); box-shadow:0 0 0 7px #243e34}
+#zentra-preview .power[aria-pressed=true] {color:var(--mint); background:#23463a}
+#zentra-preview .row {display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; padding:10px 12px; margin:8px 0; text-align:left; border-radius:12px; background:#1e302b; font-size:14px}
+#zentra-preview .row[aria-pressed=true] {outline:2px solid var(--mint)}
+#zentra-preview .row span {color:#c0d9cf}
+#zentra-preview nav {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:4px}
+#zentra-preview nav button {display:grid; place-items:center; align-content:center; gap:3px; background:transparent; font-size:11px; padding:4px 0; min-height:52px}
+#zentra-preview nav button[aria-current=page] {color:var(--mint); background:#1d332b; border-radius:12px}
+#zentra-preview label {display:flex; align-items:center; min-height:44px; gap:8px; font-size:14px}
+#zentra-preview input {display:block; box-sizing:border-box; width:100%; padding:12px; border:1px solid #426356; background:#192823; color:inherit; border-radius:10px; font:inherit}
+#zentra-preview .primary {background:var(--mint); color:#142d24; justify-content:center; font-weight:650}
+#zentra-preview .secondary {justify-content:center}
+#zentra-preview .row {overflow-wrap:anywhere}
+#zentra-preview button:disabled {opacity:.55; cursor:default}
+#zentra-preview #notice {margin:0; padding:0 20px 10px}
+#zentra-preview #notice:empty {display:none}
+#zentra-preview [hidden] {display:none !important}
+#zentra-preview.phone-wrapper .phone {--mint:#caed77; background:radial-gradient(ellipse at 50% 19%,#1b2d20 0%,#101b16 43%,#0c1511 78%)}
+#zentra-preview header {display:flex; align-items:center; justify-content:space-between; gap:10px; padding:15px 20px 8px; border:0}
+#zentra-preview .brand {color:#eaf5d9; letter-spacing:.02em}
+#zentra-preview .header-action {padding:0 13px; background:#223227; color:#d3e8bc; border-radius:13px; font-size:13px}
+#zentra-preview .home {max-width:460px; margin:auto}
+#zentra-preview .power {width:clamp(132px,42vw,180px); height:clamp(132px,42vw,180px); margin:clamp(9px,4vh,40px) auto 20px; border:1px solid #637845; color:#ddf4ac; background:radial-gradient(circle,#2d442b,#192b20 73%); box-shadow:0 0 0 7px #203025,0 0 34px #9cd45724}
+#zentra-preview .power svg {width:47%; height:47%; stroke-width:1.65}
+#zentra-preview .home h3 {margin-bottom:5px; font-size:21px}
+#zentra-preview .home [data-timer] {margin:0 0 6px; color:#caed77; font-size:16px; font-variant-numeric:tabular-nums; letter-spacing:.04em}
+#zentra-preview .home-tools {margin:clamp(16px,5vh,46px) 0 0; padding:13px; text-align:left; background:#15231b; border:1px solid #304236; border-radius:18px}
+#zentra-preview .home-tools p {margin:5px 0 12px}
+#zentra-preview .home-actions {display:grid; grid-template-columns:1fr 1fr; gap:8px}
+#zentra-preview .home-actions button {border-radius:12px; padding:5px; font-size:14px; background:#26392a; color:#e4efd9}
+#zentra-preview .home-actions .primary {background:#caed77; color:#182619}
+#zentra-preview .home-offers {display:flex; gap:8px; margin-top:10px}
+#zentra-preview .home-offers button {flex:1; min-width:0; padding-inline:8px}
+#zentra-preview .home-actions .trial {background:#354b2c; color:#e9fbbf}
+#zentra-preview nav {margin:2px 16px 12px; border:1px solid #354b36; border-radius:22px; background:#17271e}
+#zentra-preview nav button {border-radius:17px; font-size:12px; color:#bacdbd}
+#zentra-preview nav button[aria-current=page] {border-radius:17px; color:#e9fbbf; background:#354b2c}
+#zentra-preview nav svg {width:21px; height:21px}
+#zentra-preview .line-icon {fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+#zentra-preview .settings-group {padding:14px; margin:10px 0; border:1px solid #304236; border-radius:16px; background:#15231b}
+#zentra-preview .settings-group h4 {margin:0 0 5px; font-size:15px}
+#zentra-preview .settings-group label {justify-content:space-between; gap:12px}
+#zentra-preview .settings-group input[type=checkbox] {flex:none; appearance:auto; width:22px; height:22px; padding:0; accent-color:var(--mint)}
+#zentra-preview .settings-group select {max-width:55%; min-height:40px; border-radius:9px; padding:0 7px; color:inherit; background:#223227; border:1px solid #426356; font:inherit}
+#zentra-preview .settings-group p {margin:3px 0 6px; font-size:12px}
+#zentra-preview .settings-group details {padding:8px 0}
+#zentra-preview nav {position:sticky;bottom:0;background:#101918}
+#zentra-preview .phone {overflow:visible}
+#zentra-preview input {font-size:16px}
+#zentra-preview #notice:not(:empty) {position:sticky;bottom:80px;background:#223c32;padding:12px}
+</style>
+<div id="zentra-preview" class="phone-wrapper">
+  <div class="phone">
+    <header><span class="brand">Zentra VPN</span><button class="header-action" data-go="plan">Подписка</button></header>
+    <main>
+      <section data-page="home" class="home">
+        <button class="power" aria-label="Открыть подключение"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9m-5.8-5.2a8.5 8.5 0 1 0 11.6 0"/></svg></button>
+        <h3 data-status>Добавьте подписку</h3>
+        <p data-timer role="timer" aria-label="Длительность VPN-подключения" hidden>00:00:00</p>
+        <p data-hint>Вставьте ссылку из бота Zentra</p>
+        <div class="home-tools">
+          <strong id="home-server-title">Список серверов пуст</strong>
+          <p id="home-server-hint">Добавьте ссылку из бота Zentra, чтобы загрузить серверы.</p>
+          <div id="servers" role="group" aria-labelledby="home-server-title" hidden></div>
+          <button class="row secondary" id="copy-server" hidden>Скопировать профиль сервера</button>
+          <div class="home-actions">
+            <button class="primary" id="add-link">＋ Добавить</button>
+            <button id="paste-link">Вставить ссылку</button>
+          </div>
+        </div>
+        <div class="home-actions home-offers">
+          <button id="buy-subscription-home" style="grid-column:1/-1">Приобрести подписку</button>
+        </div>
+      </section>
+      <section data-page="plan" hidden>
+        <h3>Подписка</h3>
+        <div id="subscription-info" hidden>
+          <div class="row">Статус <span id="subscription-status">Доступ подтверждён</span></div>
+          <div class="row">Срок действия <span id="expiry"></span></div>
+          <div class="row" id="traffic-row">Трафик <span id="traffic"></span></div>
+          <button class="row primary" id="refresh">Обновить подписку</button>
+          <button class="row secondary" id="copy-subscription">Скопировать ссылку для VPN-клиента</button>
+        </div>
+        <form id="import-subscription">
+          <label for="subscription-url">Ссылка подписки Zentra</label>
+          <input id="subscription-url" type="password" inputmode="url" autocomplete="off" spellcheck="false" required placeholder="https://zentravpn.online/sub/…">
+          <button class="row primary" type="submit">Загрузить подписку</button>
+        </form>
+        <button class="row secondary" id="buy-subscription">Купить подписку</button>
+        <button class="row secondary" id="bot">Открыть бот Zentra</button>
+      </section>
+      <section data-page="settings" hidden>
+        <h3>Настройки</h3>
+        <div class="settings-group">
+          <h4>Подписка</h4>
+          <label>Обновлять при открытии приложения <input type="checkbox" id="auto-refresh" checked></label>
+          <button class="row" data-go="plan">Управление подпиской <span aria-hidden="true">›</span></button>
+          <button class="row" id="settings-refresh" hidden>Обновить подписку сейчас</button>
+          <button class="row" id="clear" hidden>Удалить сохранённую подписку</button>
+        </div>
+        <div class="settings-group">
+          <h4>Помощь</h4>
+          <button class="row" id="copy-diagnostics">Скопировать диагностику</button>
+          <button class="row" id="settings-bot">Открыть бот Zentra <span aria-hidden="true">›</span></button>
+        </div>
+      </section>
+    </main>
+    <p id="notice" role="status"></p>
+    <nav aria-label="Меню Zentra VPN">
+      <button data-go="home" aria-current="page"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9m-5.8-5.2a8.5 8.5 0 1 0 11.6 0"/></svg>Подключение</button>
+      <button data-go="settings"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4m8 2v4m-6 2v4"/></svg>Настройки</button>
+    </nav>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("zentra-preview");
+  const pages = [...root.querySelectorAll("[data-page]")];
+  const tabs = [...root.querySelectorAll("nav button")];
+  const power = root.querySelector(".power");
+  const status = root.querySelector("[data-status]");
+  const timer = root.querySelector("[data-timer]");
+  const hint = root.querySelector("[data-hint]");
+  const el = id => document.getElementById(id);
+  const send = (action,value="") => window.webkit.messageHandlers.zentra.postMessage({action,value});
+  const input = el("subscription-url");
+  const auto = el("auto-refresh");
+  let selected = 0;
+  let profiles = [];
+  function show(page) {
+    el("notice").textContent="";
+    pages.forEach(s=>s.hidden=s.dataset.page!==page);
+    tabs.forEach(b=>b.setAttribute("aria-current",b.dataset.go===page?"page":"false"));
+    window.scrollTo(0,0);
+  }
+  root.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+  function select(index) {
+    selected=index;
+    [...el("servers").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(index===i)));
+  }
+  window.receive = (event,data) => {
+    if(event==="paste") { input.value=data; return; }
+    if(event==="notice") { el("notice").textContent=data; return; }
+    if(event==="auto") { auto.checked=data; return; }
+    profiles=data.nodes;
+    const ready=profiles.length>0;
+    for(const id of ["servers","copy-server","clear","settings-refresh","subscription-info"]) el(id).hidden=!ready;
+    el("home-server-hint").hidden=ready;
+    el("home-server-title").textContent=ready?"Ваши серверы":"Список серверов пуст";
+    status.textContent=ready?"Подписка Zentra":"Добавьте подписку";
+    hint.textContent=ready?"Открыть подписку · VPN через внешний клиент":"Вставьте ссылку из бота Zentra";
+    el("servers").replaceChildren(...profiles.map((name,i)=>{
+      const b=document.createElement("button");
+      b.className="row"; b.textContent=name; b.onclick=()=>select(i); return b;
+    }));
+    select(0);
+    const info=data.info;
+    el("subscription-status").textContent=info.expire && info.expire*1000<Date.now()?"Истекла":"Загружена";
+    el("expiry").textContent=info.expire?new Date(info.expire*1000).toLocaleDateString("ru"):"Не указан";
+    el("traffic-row").hidden=!info.total;
+    const gb=n=>(n/1073741824).toFixed(2);
+    el("traffic").textContent=gb((info.upload||0)+(info.download||0))+" / "+gb(info.total||0)+" ГБ";
+    input.value="";
+    if(event==="loaded") show("home");
+  };
+  power.onclick=()=>show("plan");
+  el("add-link").onclick=()=>{show("plan");input.focus()};
+  el("paste-link").onclick=()=>{show("plan");send("paste")};
+  el("import-subscription").onsubmit=e=>{e.preventDefault();send("load",input.value.trim())};
+  for(const id of ["refresh","settings-refresh"]) el(id).onclick=()=>send("load");
+  for(const id of ["bot","settings-bot"]) el(id).onclick=()=>send("bot");
+  for(const id of ["buy-subscription","buy-subscription-home"]) el(id).onclick=()=>send("buy");
+  el("copy-server").onclick=()=>send("copy",String(selected));
+  el("copy-subscription").onclick=()=>send("copy","-1");
+  el("copy-diagnostics").onclick=()=>send("diagnostics");
+  el("clear").onclick=()=>send("clear");
+  auto.onchange=()=>send("auto",String(auto.checked));
+  send("ready");
+})();
+</script></body></html>

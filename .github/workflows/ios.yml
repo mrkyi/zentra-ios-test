@@ -16,16 +16,17 @@ jobs:
           app=Payload/Zentra.app
           mkdir -p "$app"
           cp Info.plist "$app/"
+          cp index.html "$app/"
           plutil -replace CFBundleVersion -string "$GITHUB_RUN_NUMBER" "$app/Info.plist"
           plutil -lint "$app/Info.plist"
           xcrun --sdk iphoneos swiftc -parse-as-library -swift-version 5 -O -target arm64-apple-ios16.0 -sdk "$(xcrun --sdk iphoneos --show-sdk-path)" Zentra.swift -o "$app/Zentra"
           xcrun lipo "$app/Zentra" -verify_arch arm64
-          zip -qr Zentra-unsigned.ipa Payload
-          unzip -t Zentra-unsigned.ipa
+          zip -qr Zentra-Green.ipa Payload
+          unzip -t Zentra-Green.ipa
       - uses: actions/upload-artifact@v4
         with:
-          name: Zentra-unsigned
-          path: Zentra-unsigned.ipa
+          name: Zentra-Green
+          path: Zentra-Green.ipa
           retention-days: 3
       - name: Launch on iPhone simulator
         run: |
@@ -34,13 +35,13 @@ jobs:
           xcrun simctl bootstatus "$id" -b &
           boot=$!
           mkdir -p Sim/Zentra.app
-          cp Info.plist Sim/Zentra.app/
+          cp Info.plist index.html Sim/Zentra.app/
           plutil -replace CFBundleSupportedPlatforms.0 -string iPhoneSimulator Sim/Zentra.app/Info.plist
           xcrun --sdk iphonesimulator swiftc -parse-as-library -swift-version 5 -target "$(uname -m)-apple-ios16.0-simulator" -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" Zentra.swift -o Sim/Zentra.app/Zentra
           codesign -s - --force Sim/Zentra.app
           wait "$boot"
           xcrun simctl install "$id" Sim/Zentra.app
-          pid=$(xcrun simctl launch "$id" online.zentravpn.diagnostic | awk '{print $NF}')
+          pid=$(xcrun simctl launch "$id" online.zentravpn.green | awk '{print $NF}')
           sleep 6
           kill -0 "$pid"
           xcrun simctl io "$id" screenshot preview.png
