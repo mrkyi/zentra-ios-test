@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +19,7 @@ jobs:
           plutil -replace CFBundleVersion -string "$GITHUB_RUN_NUMBER" "$app/Info.plist"
           plutil -lint "$app/Info.plist"
           xcrun --sdk iphoneos swiftc -parse-as-library -swift-version 5 -O -target arm64-apple-ios16.0 -sdk "$(xcrun --sdk iphoneos --show-sdk-path)" Zentra.swift -o "$app/Zentra"
-          xcrun lipo -verify_arch arm64 "$app/Zentra"
+          xcrun lipo "$app/Zentra" -verify_arch arm64
           zip -qr Zentra-unsigned.ipa Payload
           unzip -t Zentra-unsigned.ipa
       - uses: actions/upload-artifact@v4
